@@ -4,6 +4,10 @@
   results carry it. `plot_transcripts()` uses it to name the coefficient
   in its legend, e.g. "up (logFC > 0)"; set the new `coef_label` argument
   to override it.
+* New `add_tx_pair()` labels each event with its unordered transcript
+  pair (e.g. "tx_0-tx_5"), for `group_by(tx_pair)` to find complex
+  events where one isoform switch combines several differences.
+  `plot_transcripts_by_pair()` now uses it.
 
 
 # splicelogic 1.2.0

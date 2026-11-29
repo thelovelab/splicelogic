@@ -24,6 +24,7 @@ reference:
     contents:
       - starts_with("find_")
       - find_all_events
+      - add_tx_pair
   - title: "Plotting"
     contents:
       - starts_with("plot_")

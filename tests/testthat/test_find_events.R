@@ -1250,3 +1250,40 @@ test_that("a5ss and a3ss do not depend on which transcript is up", {
   # the comparison above is not vacuous
   expect_gt(n_pairs, 0L)
 })
+
+test_that("add_tx_pair labels events by unordered transcript pair", {
+  gr <- data.frame(
+    seqnames = "chr1",
+    start = c(1, 101, 201, 1, 201),
+    end = c(50, 150, 250, 50, 250),
+    strand = "+",
+    gene_id = "g1",
+    tx_id = c("b", "b", "b", "a", "a"),
+    exon_rank = c(1, 2, 3, 1, 2),
+    estimate = c(-1, -1, -1, 1, 1)
+  ) |>
+    plyranges::as_granges() |>
+    preprocess(coef_col = "estimate")
+  events <- find_all_events(gr, verbose = FALSE)
+
+  out <- add_tx_pair(events)
+  expect_true(all(out$tx_pair == "a-b"))
+  expect_equal(length(out), length(events))
+  expect_equal(add_tx_pair(events, sep = "_")$tx_pair[1], "a_b")
+
+  # swapping the two transcripts gives the same label
+  swapped <- events
+  swapped$tx_id <- events$event_tx_id
+  swapped$event_tx_id <- events$tx_id
+  expect_equal(add_tx_pair(swapped)$tx_pair, out$tx_pair)
+
+  # empty input passes through with an empty column
+  empty <- add_tx_pair(GenomicRanges::GRanges())
+  expect_equal(empty$tx_pair, character(0))
+
+  expect_error(add_tx_pair(data.frame()), "GRanges")
+  expect_error(add_tx_pair(events, sep = c("-", "_")), "single string")
+  bad <- events
+  bad$event_tx_id <- NULL
+  expect_error(add_tx_pair(bad), "event_tx_id")
+})

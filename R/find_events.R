@@ -881,3 +881,69 @@ find_all_events <- function(
   msg("Done! ", length(combined), " events detected.")
   combined
 }
+
+#' Add a transcript-pair column to splicelogic events
+#'
+#' Labels each event with its unordered transcript pair, e.g. `"tx_0-tx_5"`,
+#' so events reported from either transcript land in the same group. Use it
+#' with `group_by(tx_pair)` to find complex events, where one isoform switch
+#' combines several differences, e.g. a skipped exon together with an
+#' alternative 3' splice site.
+#'
+#' @param events A GRanges returned by [find_all_events()] or any `find_*()`
+#'   function.
+#' @param sep Separator between the two transcript ids. Default `"-"`.
+#'
+#' @return `events` with a new `tx_pair` metadata column, the two
+#'   transcript ids sorted and joined by `sep`. An existing `tx_pair`
+#'   column is overwritten.
+#'
+#' @seealso [plot_transcripts_by_pair()] to plot each pair.
+#'
+#' @examples
+#' exons <- create_mock_data(
+#'   n_genes = 2, n_tx_per_gene = 4, n_exons_per_tx = 4
+#' ) |>
+#'   preprocess(coef_col = "estimate") |>
+#'   generate_se(n_events = 1) |>
+#'   generate_a3ss(n_events = 1)
+#'
+#' events <- find_all_events(exons, verbose = FALSE)
+#'
+#' # number of events and event types per transcript pair
+#' events |>
+#'   add_tx_pair() |>
+#'   dplyr::group_by(tx_pair) |>
+#'   dplyr::summarise(
+#'     n = plyranges::n(),
+#'     types = paste(sort(unique(event_type)), collapse = "+")
+#'   )
+#'
+#' @export
+add_tx_pair <- function(events, sep = "-") {
+  if (!methods::is(events, "GRanges")) {
+    stop("'events' must be a GRanges returned by a find_*() function.")
+  }
+  if (!is.character(sep) || length(sep) != 1L || is.na(sep)) {
+    stop("'sep' must be a single string.")
+  }
+  mc <- GenomicRanges::mcols(events)
+  # a finder with no hits returns a bare GRanges(), without any mcols
+  if (length(events) == 0L) {
+    mc$tx_pair <- character(0)
+    GenomicRanges::mcols(events) <- mc
+    return(events)
+  }
+  missing_cols <- setdiff(c("tx_id", "event_tx_id"), names(mc))
+  if (length(missing_cols) > 0L) {
+    stop(
+      "'events' is missing column(s): ",
+      paste(missing_cols, collapse = ", ")
+    )
+  }
+  a <- as.character(mc$tx_id)
+  b <- as.character(mc$event_tx_id)
+  mc$tx_pair <- paste0(pmin(a, b), sep, pmax(a, b))
+  GenomicRanges::mcols(events) <- mc
+  events
+}

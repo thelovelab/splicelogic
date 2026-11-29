@@ -765,15 +765,19 @@ The examples again reuse `mock_events` from
 We want to identify events that happen in the same transcript pair that 
 lead into complex splicicing events. To do this, we can group the events
 by transcript pairs, since each event is defined by a pair of transcripts.
+`add_tx_pair()` adds a `tx_pair` column holding the two transcript ids in
+sorted order, so an event reported from either transcript lands in the
+same group.
 
 ```{r mock-pairs}
 events_by_pair <- mock_events |>
-  dplyr::mutate(
-    tx_pair = paste0(
-      pmin(tx_id, event_tx_id), "-", pmax(tx_id, event_tx_id)
-    )
+  add_tx_pair()
+events_by_pair |>
+  dplyr::group_by(tx_pair) |>
+  dplyr::summarise(
+    n = plyranges::n(),
+    types = paste(sort(unique(event_type)), collapse = "+")
   )
-S4Vectors::split(events_by_pair, events_by_pair$tx_pair)
 ```
 
 `tx_0-tx_5` carries two events, the skipped exon and the alternative

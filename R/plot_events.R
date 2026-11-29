@@ -1001,12 +1001,7 @@ plot_transcripts_by_gene <- function(events, exons, genes = NULL,
 plot_transcripts_by_pair <- function(events, exons, title = NULL, ...) {
   check_plot_events(events)
   if (!"tx_pair" %in% names(GenomicRanges::mcols(events))) {
-    events <- events |>
-      dplyr::mutate(
-        tx_pair = paste0(
-          pmin(tx_id, event_tx_id), "-", pmax(tx_id, event_tx_id)
-        )
-      )
+    events <- add_tx_pair(events)
   }
   # split() rather than group_by(): each pair needs its own GRanges
   events_list <- S4Vectors::split(events, as.character(events$tx_pair))
