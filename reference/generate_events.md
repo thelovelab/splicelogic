@@ -121,30 +121,30 @@ generate_se(gr, n_events = 1)
 #> GRanges object with 31 ranges and 8 metadata columns:
 #>        seqnames    ranges strand |   gene_id     tx_id exon_rank  estimate
 #>           <Rle> <IRanges>  <Rle> | <integer> <numeric> <integer> <numeric>
-#>    [1]     chr7       1-5      + |         1         1         1  -0.35974
-#>    [2]     chr7     11-15      + |         1         1         2  -0.35974
-#>    [3]     chr7     21-25      + |         1         1         3  -0.35974
-#>    [4]     chr7     31-35      + |         1         1         4  -0.35974
-#>    [5]     chr7       1-5      + |         1         2         1   0.75178
+#>    [1]    chr11       1-5      + |         1         1         1 -0.345533
+#>    [2]    chr11     11-15      + |         1         1         2 -0.345533
+#>    [3]    chr11     21-25      + |         1         1         3 -0.345533
+#>    [4]    chr11     31-35      + |         1         1         4 -0.345533
+#>    [5]    chr11       1-5      + |         1         2         1  0.107581
 #>    ...      ...       ...    ... .       ...       ...       ...       ...
-#>   [27]     chr7   121-125      + |         2         7         4  0.105800
-#>   [28]     chr7     91-95      + |         2         8         1 -0.561528
-#>   [29]     chr7   101-105      + |         2         8         2 -0.561528
-#>   [30]     chr7   111-115      + |         2         8         3 -0.561528
-#>   [31]     chr7   121-125      + |         2         8         4 -0.561528
+#>   [27]    chr11   111-115      + |         2         7         3  0.423507
+#>   [28]    chr11   121-125      + |         2         7         4  0.423507
+#>   [29]    chr11     91-95      + |         2         8         1  0.936925
+#>   [30]    chr11   111-115      + |         2         8         2  0.936925
+#>   [31]    chr11   121-125      + |         2         8         3  0.936925
 #>                key    nexons  internal sim_event
 #>        <character> <integer> <logical> <logical>
 #>    [1]         1-1         4     FALSE     FALSE
-#>    [2]         1-2         4      TRUE      TRUE
+#>    [2]         1-2         4      TRUE     FALSE
 #>    [3]         1-3         4      TRUE     FALSE
 #>    [4]         1-4         4     FALSE     FALSE
-#>    [5]         2-1         3     FALSE     FALSE
+#>    [5]         2-1         4     FALSE     FALSE
 #>    ...         ...       ...       ...       ...
-#>   [27]         7-4         4     FALSE     FALSE
-#>   [28]         8-1         4     FALSE     FALSE
-#>   [29]         8-2         4      TRUE     FALSE
-#>   [30]         8-3         4      TRUE     FALSE
-#>   [31]         8-4         4     FALSE     FALSE
+#>   [27]         7-3         4      TRUE     FALSE
+#>   [28]         7-4         4     FALSE     FALSE
+#>   [29]         8-1         3     FALSE     FALSE
+#>   [30]         8-2         3      TRUE     FALSE
+#>   [31]         8-3         3     FALSE     FALSE
 #>   -------
 #>   seqinfo: 1 sequence from an unspecified genome; no seqlengths
 
@@ -156,17 +156,17 @@ generate_ie(gr, n_events = 1)
 #> GRanges object with 31 ranges and 8 metadata columns:
 #>        seqnames    ranges strand |   gene_id     tx_id exon_rank  estimate
 #>           <Rle> <IRanges>  <Rle> | <integer> <numeric> <integer> <numeric>
-#>    [1]    chr17       1-5      + |         1         1         1 -0.885963
-#>    [2]    chr17     11-15      + |         1         1         2 -0.885963
-#>    [3]    chr17     21-25      + |         1         1         3 -0.885963
-#>    [4]    chr17     31-35      + |         1         1         4 -0.885963
-#>    [5]    chr17       1-5      + |         1         2         1  0.534635
+#>    [1]    chr16       1-5      + |         1         1         1 -0.906323
+#>    [2]    chr16     11-15      + |         1         1         2 -0.906323
+#>    [3]    chr16     21-25      + |         1         1         3 -0.906323
+#>    [4]    chr16     31-35      + |         1         1         4 -0.906323
+#>    [5]    chr16       1-5      + |         1         2         1  0.548393
 #>    ...      ...       ...    ... .       ...       ...       ...       ...
-#>   [27]    chr17   111-115      + |         2         7         3  0.884264
-#>   [28]    chr17   121-125      + |         2         7         4  0.884264
-#>   [29]    chr17     91-95      + |         2         8         1 -0.751253
-#>   [30]    chr17   101-105      + |         2         8         2 -0.751253
-#>   [31]    chr17   121-125      + |         2         8         3 -0.751253
+#>   [27]    chr16   121-125      + |         2         7         4  0.187673
+#>   [28]    chr16     91-95      + |         2         8         1 -0.404880
+#>   [29]    chr16   101-105      + |         2         8         2 -0.404880
+#>   [30]    chr16   111-115      + |         2         8         3 -0.404880
+#>   [31]    chr16   121-125      + |         2         8         4 -0.404880
 #>                key    nexons  internal sim_event
 #>        <character> <integer> <logical> <logical>
 #>    [1]         1-1         4     FALSE     FALSE
@@ -175,11 +175,11 @@ generate_ie(gr, n_events = 1)
 #>    [4]         1-4         4     FALSE     FALSE
 #>    [5]         2-1         4     FALSE     FALSE
 #>    ...         ...       ...       ...       ...
-#>   [27]         7-3         4      TRUE      TRUE
-#>   [28]         7-4         4     FALSE     FALSE
-#>   [29]         8-1         3     FALSE     FALSE
-#>   [30]         8-2         3      TRUE     FALSE
-#>   [31]         8-3         3     FALSE     FALSE
+#>   [27]         7-4         4     FALSE     FALSE
+#>   [28]         8-1         4     FALSE     FALSE
+#>   [29]         8-2         4      TRUE     FALSE
+#>   [30]         8-3         4      TRUE     FALSE
+#>   [31]         8-4         4     FALSE     FALSE
 #>   -------
 #>   seqinfo: 1 sequence from an unspecified genome; no seqlengths
 
@@ -191,17 +191,17 @@ generate_cse(gr, n_events = 1)
 #> GRanges object with 38 ranges and 8 metadata columns:
 #>        seqnames    ranges strand |   gene_id     tx_id exon_rank  estimate
 #>           <Rle> <IRanges>  <Rle> | <integer> <numeric> <integer> <numeric>
-#>    [1]    chr10       1-5      + |         1         1         1 -0.417802
-#>    [2]    chr10     11-15      + |         1         1         2 -0.417802
-#>    [3]    chr10     21-25      + |         1         1         3 -0.417802
-#>    [4]    chr10     31-35      + |         1         1         4 -0.417802
-#>    [5]    chr10     41-45      + |         1         1         5 -0.417802
+#>    [1]     chr5       1-5      + |         1         1         1 -0.503765
+#>    [2]     chr5     11-15      + |         1         1         2 -0.503765
+#>    [3]     chr5     21-25      + |         1         1         3 -0.503765
+#>    [4]     chr5     31-35      + |         1         1         4 -0.503765
+#>    [5]     chr5     41-45      + |         1         1         5 -0.503765
 #>    ...      ...       ...    ... .       ...       ...       ...       ...
-#>   [34]    chr10   101-105      + |         2         8         1   0.78257
-#>   [35]    chr10   111-115      + |         2         8         2   0.78257
-#>   [36]    chr10   121-125      + |         2         8         3   0.78257
-#>   [37]    chr10   131-135      + |         2         8         4   0.78257
-#>   [38]    chr10   141-145      + |         2         8         5   0.78257
+#>   [34]     chr5   131-135      + |         2         7         4  0.833308
+#>   [35]     chr5   141-145      + |         2         7         5  0.833308
+#>   [36]     chr5   101-105      + |         2         8         1  0.669017
+#>   [37]     chr5   111-115      + |         2         8         2  0.669017
+#>   [38]     chr5   141-145      + |         2         8         3  0.669017
 #>                key    nexons  internal sim_event
 #>        <character> <integer> <logical> <logical>
 #>    [1]         1-1         5     FALSE     FALSE
@@ -210,11 +210,11 @@ generate_cse(gr, n_events = 1)
 #>    [4]         1-4         5      TRUE     FALSE
 #>    [5]         1-5         5     FALSE     FALSE
 #>    ...         ...       ...       ...       ...
-#>   [34]         8-1         5     FALSE     FALSE
-#>   [35]         8-2         5      TRUE     FALSE
-#>   [36]         8-3         5      TRUE     FALSE
-#>   [37]         8-4         5      TRUE     FALSE
-#>   [38]         8-5         5     FALSE     FALSE
+#>   [34]         7-4         5      TRUE     FALSE
+#>   [35]         7-5         5     FALSE     FALSE
+#>   [36]         8-1         3     FALSE     FALSE
+#>   [37]         8-2         3      TRUE     FALSE
+#>   [38]         8-3         3     FALSE     FALSE
 #>   -------
 #>   seqinfo: 1 sequence from an unspecified genome; no seqlengths
 
@@ -223,23 +223,23 @@ generate_cse(gr, n_events = 1, n_skip = 3)
 #> GRanges object with 37 ranges and 8 metadata columns:
 #>        seqnames    ranges strand |   gene_id     tx_id exon_rank  estimate
 #>           <Rle> <IRanges>  <Rle> | <integer> <numeric> <integer> <numeric>
-#>    [1]    chr10       1-5      + |         1         1         1 -0.417802
-#>    [2]    chr10     11-15      + |         1         1         2 -0.417802
-#>    [3]    chr10     21-25      + |         1         1         3 -0.417802
-#>    [4]    chr10     31-35      + |         1         1         4 -0.417802
-#>    [5]    chr10     41-45      + |         1         1         5 -0.417802
+#>    [1]     chr5       1-5      + |         1         1         1 -0.503765
+#>    [2]     chr5     11-15      + |         1         1         2 -0.503765
+#>    [3]     chr5     21-25      + |         1         1         3 -0.503765
+#>    [4]     chr5     31-35      + |         1         1         4 -0.503765
+#>    [5]     chr5     41-45      + |         1         1         5 -0.503765
 #>    ...      ...       ...    ... .       ...       ...       ...       ...
-#>   [33]    chr10   101-105      + |         2         8         1   0.78257
-#>   [34]    chr10   111-115      + |         2         8         2   0.78257
-#>   [35]    chr10   121-125      + |         2         8         3   0.78257
-#>   [36]    chr10   131-135      + |         2         8         4   0.78257
-#>   [37]    chr10   141-145      + |         2         8         5   0.78257
+#>   [33]     chr5   101-105      + |         2         8         1  0.669017
+#>   [34]     chr5   111-115      + |         2         8         2  0.669017
+#>   [35]     chr5   121-125      + |         2         8         3  0.669017
+#>   [36]     chr5   131-135      + |         2         8         4  0.669017
+#>   [37]     chr5   141-145      + |         2         8         5  0.669017
 #>                key    nexons  internal sim_event
 #>        <character> <integer> <logical> <logical>
 #>    [1]         1-1         5     FALSE     FALSE
-#>    [2]         1-2         5      TRUE     FALSE
-#>    [3]         1-3         5      TRUE     FALSE
-#>    [4]         1-4         5      TRUE     FALSE
+#>    [2]         1-2         5      TRUE      TRUE
+#>    [3]         1-3         5      TRUE      TRUE
+#>    [4]         1-4         5      TRUE      TRUE
 #>    [5]         1-5         5     FALSE     FALSE
 #>    ...         ...       ...       ...       ...
 #>   [33]         8-1         5     FALSE     FALSE
@@ -258,17 +258,17 @@ generate_cie(gr, n_events = 1)
 #> GRanges object with 38 ranges and 8 metadata columns:
 #>        seqnames    ranges strand |   gene_id     tx_id exon_rank  estimate
 #>           <Rle> <IRanges>  <Rle> | <integer> <numeric> <integer> <numeric>
-#>    [1]     chr3       1-5      + |         1         1         1 -0.102875
-#>    [2]     chr3     11-15      + |         1         1         2 -0.102875
-#>    [3]     chr3     21-25      + |         1         1         3 -0.102875
-#>    [4]     chr3     31-35      + |         1         1         4 -0.102875
-#>    [5]     chr3     41-45      + |         1         1         5 -0.102875
+#>    [1]    chr16       1-5      + |         1         1         1 -0.509069
+#>    [2]    chr16     11-15      + |         1         1         2 -0.509069
+#>    [3]    chr16     21-25      + |         1         1         3 -0.509069
+#>    [4]    chr16     31-35      + |         1         1         4 -0.509069
+#>    [5]    chr16     41-45      + |         1         1         5 -0.509069
 #>    ...      ...       ...    ... .       ...       ...       ...       ...
-#>   [34]     chr3   101-105      + |         2         8         1  0.843599
-#>   [35]     chr3   111-115      + |         2         8         2  0.843599
-#>   [36]     chr3   121-125      + |         2         8         3  0.843599
-#>   [37]     chr3   131-135      + |         2         8         4  0.843599
-#>   [38]     chr3   141-145      + |         2         8         5  0.843599
+#>   [34]    chr16   101-105      + |         2         8         1 -0.588342
+#>   [35]    chr16   111-115      + |         2         8         2 -0.588342
+#>   [36]    chr16   121-125      + |         2         8         3 -0.588342
+#>   [37]    chr16   131-135      + |         2         8         4 -0.588342
+#>   [38]    chr16   141-145      + |         2         8         5 -0.588342
 #>                key    nexons  internal sim_event
 #>        <character> <integer> <logical> <logical>
 #>    [1]         1-1         5     FALSE     FALSE
@@ -278,8 +278,8 @@ generate_cie(gr, n_events = 1)
 #>    [5]         1-5         5     FALSE     FALSE
 #>    ...         ...       ...       ...       ...
 #>   [34]         8-1         5     FALSE     FALSE
-#>   [35]         8-2         5      TRUE      TRUE
-#>   [36]         8-3         5      TRUE      TRUE
+#>   [35]         8-2         5      TRUE     FALSE
+#>   [36]         8-3         5      TRUE     FALSE
 #>   [37]         8-4         5      TRUE     FALSE
 #>   [38]         8-5         5     FALSE     FALSE
 #>   -------
@@ -293,17 +293,17 @@ generate_mxe(gr, n_events = 1)
 #> GRanges object with 30 ranges and 8 metadata columns:
 #>        seqnames    ranges strand |   gene_id     tx_id exon_rank  estimate
 #>           <Rle> <IRanges>  <Rle> | <integer> <numeric> <integer> <numeric>
-#>    [1]    chr10       1-5      + |         1         1         1 -0.745587
-#>    [2]    chr10     11-15      + |         1         1         2 -0.745587
-#>    [3]    chr10     21-25      + |         1         1         3 -0.745587
-#>    [4]    chr10     31-35      + |         1         1         4 -0.745587
-#>    [5]    chr10       1-5      + |         1         2         1  0.563896
+#>    [1]     chr6       1-5      + |         1         1         1 -0.246551
+#>    [2]     chr6     11-15      + |         1         1         2 -0.246551
+#>    [3]     chr6     21-25      + |         1         1         3 -0.246551
+#>    [4]     chr6     31-35      + |         1         1         4 -0.246551
+#>    [5]     chr6       1-5      + |         1         2         1  0.966547
 #>    ...      ...       ...    ... .       ...       ...       ...       ...
-#>   [26]    chr10   121-125      + |         2         7         4  0.788245
-#>   [27]    chr10     91-95      + |         2         8         1 -0.592671
-#>   [28]    chr10   101-105      + |         2         8         2 -0.592671
-#>   [29]    chr10   111-115      + |         2         8         3 -0.592671
-#>   [30]    chr10   121-125      + |         2         8         4 -0.592671
+#>   [26]     chr6   121-125      + |         2         7         4 0.9691309
+#>   [27]     chr6     91-95      + |         2         8         1 0.0722665
+#>   [28]     chr6   101-105      + |         2         8         2 0.0722665
+#>   [29]     chr6   111-115      + |         2         8         3 0.0722665
+#>   [30]     chr6   121-125      + |         2         8         4 0.0722665
 #>                key    nexons  internal sim_event
 #>        <character> <integer> <logical> <logical>
 #>    [1]         1-1         4     FALSE     FALSE
@@ -328,30 +328,30 @@ generate_ri(gr, n_events = 1)
 #> GRanges object with 31 ranges and 8 metadata columns:
 #>        seqnames    ranges strand |   gene_id     tx_id exon_rank   estimate
 #>           <Rle> <IRanges>  <Rle> | <integer> <numeric> <integer>  <numeric>
-#>    [1]    chr11       1-5      + |         1         1         1 -0.4809627
-#>    [2]    chr11     11-15      + |         1         1         2 -0.4809627
-#>    [3]    chr11     21-25      + |         1         1         3 -0.4809627
-#>    [4]    chr11     31-35      + |         1         1         4 -0.4809627
-#>    [5]    chr11       1-5      + |         1         2         1  0.0838873
+#>    [1]    chr19       1-5      + |         1         1         1  -0.454646
+#>    [2]    chr19     11-15      + |         1         1         2  -0.454646
+#>    [3]    chr19     21-25      + |         1         1         3  -0.454646
+#>    [4]    chr19     31-35      + |         1         1         4  -0.454646
+#>    [5]    chr19       1-5      + |         1         3         1   0.351324
 #>    ...      ...       ...    ... .       ...       ...       ...        ...
-#>   [27]    chr11   111-115      + |         2         8         3   0.486036
-#>   [28]    chr11   121-125      + |         2         8         4   0.486036
-#>   [29]    chr11     91-95      + |         2         7         1   0.189638
-#>   [30]    chr11   101-115      + |         2         7         2   0.189638
-#>   [31]    chr11   121-125      + |         2         7         3   0.189638
+#>   [27]    chr19   111-115      + |         2         8         3 -0.1754872
+#>   [28]    chr19   121-125      + |         2         8         4 -0.1754872
+#>   [29]    chr19       1-5      + |         1         2         1  0.0876004
+#>   [30]    chr19     11-25      + |         1         2         2  0.0876004
+#>   [31]    chr19     31-35      + |         1         2         3  0.0876004
 #>                key    nexons  internal sim_event
 #>        <character> <integer> <logical> <logical>
 #>    [1]         1-1         4     FALSE     FALSE
 #>    [2]         1-2         4      TRUE     FALSE
 #>    [3]         1-3         4      TRUE     FALSE
 #>    [4]         1-4         4     FALSE     FALSE
-#>    [5]         2-1         4     FALSE     FALSE
+#>    [5]         3-1         4     FALSE     FALSE
 #>    ...         ...       ...       ...       ...
 #>   [27]         8-3         4      TRUE     FALSE
 #>   [28]         8-4         4     FALSE     FALSE
-#>   [29]         7-1         3     FALSE     FALSE
-#>   [30]         7-2         3      TRUE      TRUE
-#>   [31]         7-3         3     FALSE     FALSE
+#>   [29]         2-1         3     FALSE     FALSE
+#>   [30]         2-2         3      TRUE      TRUE
+#>   [31]         2-3         3     FALSE     FALSE
 #>   -------
 #>   seqinfo: 1 sequence from an unspecified genome; no seqlengths
 
@@ -363,30 +363,30 @@ generate_si(gr, n_events = 1)
 #> GRanges object with 31 ranges and 8 metadata columns:
 #>        seqnames    ranges strand |   gene_id     tx_id exon_rank  estimate
 #>           <Rle> <IRanges>  <Rle> | <integer> <numeric> <integer> <numeric>
-#>    [1]    chr11       1-5      + |         1         1         1 -0.363362
-#>    [2]    chr11     11-15      + |         1         1         2 -0.363362
-#>    [3]    chr11     21-25      + |         1         1         3 -0.363362
-#>    [4]    chr11     31-35      + |         1         1         4 -0.363362
-#>    [5]    chr11       1-5      + |         1         2         1  0.678905
+#>    [1]     chr1       1-5      + |         1         2         1  0.301679
+#>    [2]     chr1     11-15      + |         1         2         2  0.301679
+#>    [3]     chr1     21-25      + |         1         2         3  0.301679
+#>    [4]     chr1     31-35      + |         1         2         4  0.301679
+#>    [5]     chr1       1-5      + |         1         3         1  0.677260
 #>    ...      ...       ...    ... .       ...       ...       ...       ...
-#>   [27]    chr11   111-115      + |         2         8         3  0.655843
-#>   [28]    chr11   121-125      + |         2         8         4  0.655843
-#>   [29]    chr11       1-5      + |         1         3         1 -0.641931
-#>   [30]    chr11     11-25      + |         1         3         2 -0.641931
-#>   [31]    chr11     31-35      + |         1         3         3 -0.641931
+#>   [27]     chr1   111-115      + |         2         8         3 -0.311142
+#>   [28]     chr1   121-125      + |         2         8         4 -0.311142
+#>   [29]     chr1       1-5      + |         1         1         1 -0.246750
+#>   [30]     chr1     11-25      + |         1         1         2 -0.246750
+#>   [31]     chr1     31-35      + |         1         1         3 -0.246750
 #>                key    nexons  internal sim_event
 #>        <character> <integer> <logical> <logical>
-#>    [1]         1-1         4     FALSE     FALSE
-#>    [2]         1-2         4      TRUE     FALSE
-#>    [3]         1-3         4      TRUE     FALSE
-#>    [4]         1-4         4     FALSE     FALSE
-#>    [5]         2-1         4     FALSE     FALSE
+#>    [1]         2-1         4     FALSE     FALSE
+#>    [2]         2-2         4      TRUE     FALSE
+#>    [3]         2-3         4      TRUE     FALSE
+#>    [4]         2-4         4     FALSE     FALSE
+#>    [5]         3-1         4     FALSE     FALSE
 #>    ...         ...       ...       ...       ...
 #>   [27]         8-3         4      TRUE     FALSE
 #>   [28]         8-4         4     FALSE     FALSE
-#>   [29]         3-1         3     FALSE     FALSE
-#>   [30]         3-2         3      TRUE      TRUE
-#>   [31]         3-3         3     FALSE     FALSE
+#>   [29]         1-1         3     FALSE     FALSE
+#>   [30]         1-2         3      TRUE      TRUE
+#>   [31]         1-3         3     FALSE     FALSE
 #>   -------
 #>   seqinfo: 1 sequence from an unspecified genome; no seqlengths
 
@@ -396,19 +396,19 @@ gr <- create_mock_data(
 )
 generate_a5ss(gr, n_events = 1)
 #> GRanges object with 32 ranges and 8 metadata columns:
-#>        seqnames    ranges strand |   gene_id     tx_id exon_rank  estimate
-#>           <Rle> <IRanges>  <Rle> | <integer> <numeric> <integer> <numeric>
-#>    [1]    chr16       1-5      + |         1         1         1 -0.273608
-#>    [2]    chr16     11-15      + |         1         1         2 -0.273608
-#>    [3]    chr16     21-25      + |         1         1         3 -0.273608
-#>    [4]    chr16     31-35      + |         1         1         4 -0.273608
-#>    [5]    chr16       1-5      + |         1         2         1  0.840244
-#>    ...      ...       ...    ... .       ...       ...       ...       ...
-#>   [28]    chr16   121-125      + |         2         7         4  0.619392
-#>   [29]    chr16     91-95      + |         2         8         1  0.118766
-#>   [30]    chr16   101-105      + |         2         8         2  0.118766
-#>   [31]    chr16   111-115      + |         2         8         3  0.118766
-#>   [32]    chr16   121-125      + |         2         8         4  0.118766
+#>        seqnames    ranges strand |   gene_id     tx_id exon_rank   estimate
+#>           <Rle> <IRanges>  <Rle> | <integer> <numeric> <integer>  <numeric>
+#>    [1]    chr14       1-5      + |         1         1         1  -0.930287
+#>    [2]    chr14     11-15      + |         1         1         2  -0.930287
+#>    [3]    chr14     21-25      + |         1         1         3  -0.930287
+#>    [4]    chr14     31-35      + |         1         1         4  -0.930287
+#>    [5]    chr14       1-5      + |         1         2         1   0.983434
+#>    ...      ...       ...    ... .       ...       ...       ...        ...
+#>   [28]    chr14   121-125      + |         2         7         4 -0.0977593
+#>   [29]    chr14     91-95      + |         2         8         1  0.1575630
+#>   [30]    chr14   101-105      + |         2         8         2  0.1575630
+#>   [31]    chr14   111-115      + |         2         8         3  0.1575630
+#>   [32]    chr14   121-125      + |         2         8         4  0.1575630
 #>                key    nexons  internal sim_event
 #>        <character> <integer> <logical> <logical>
 #>    [1]         1-1         4     FALSE     FALSE
@@ -433,17 +433,17 @@ generate_a3ss(gr, n_events = 1)
 #> GRanges object with 32 ranges and 8 metadata columns:
 #>        seqnames    ranges strand |   gene_id     tx_id exon_rank  estimate
 #>           <Rle> <IRanges>  <Rle> | <integer> <numeric> <integer> <numeric>
-#>    [1]     chr4       1-5      + |         1         1         1 -0.394038
-#>    [2]     chr4     11-15      + |         1         1         2 -0.394038
-#>    [3]     chr4     21-25      + |         1         1         3 -0.394038
-#>    [4]     chr4     31-35      + |         1         1         4 -0.394038
-#>    [5]     chr4       1-5      + |         1         2         1  0.404634
+#>    [1]     chr8       1-5      + |         1         1         1 -0.568639
+#>    [2]     chr8     11-15      + |         1         1         2 -0.568639
+#>    [3]     chr8     21-25      + |         1         1         3 -0.568639
+#>    [4]     chr8     31-35      + |         1         1         4 -0.568639
+#>    [5]     chr8       1-5      + |         1         2         1  0.805113
 #>    ...      ...       ...    ... .       ...       ...       ...       ...
-#>   [28]     chr4   121-125      + |         2         7         4  0.258833
-#>   [29]     chr4     91-95      + |         2         8         1  0.423911
-#>   [30]     chr4   101-105      + |         2         8         2  0.423911
-#>   [31]     chr4   111-115      + |         2         8         3  0.423911
-#>   [32]     chr4   121-125      + |         2         8         4  0.423911
+#>   [28]     chr8   121-125      + |         2         7         4  0.840552
+#>   [29]     chr8     91-95      + |         2         8         1  0.232029
+#>   [30]     chr8   101-105      + |         2         8         2  0.232029
+#>   [31]     chr8   111-115      + |         2         8         3  0.232029
+#>   [32]     chr8   121-125      + |         2         8         4  0.232029
 #>                key    nexons  internal sim_event
 #>        <character> <integer> <logical> <logical>
 #>    [1]         1-1         4     FALSE     FALSE
@@ -468,17 +468,17 @@ generate_atss(gr, n_events = 1)
 #> GRanges object with 32 ranges and 8 metadata columns:
 #>        seqnames    ranges strand |   gene_id     tx_id exon_rank   estimate
 #>           <Rle> <IRanges>  <Rle> | <integer> <numeric> <integer>  <numeric>
-#>    [1]    chr16       1-5      + |         1         1         1 -0.0908455
-#>    [2]    chr16     11-15      + |         1         1         2 -0.0908455
-#>    [3]    chr16     21-25      + |         1         1         3 -0.0908455
-#>    [4]    chr16     31-35      + |         1         1         4 -0.0908455
-#>    [5]    chr16       1-5      + |         1         2         1  0.7974239
+#>    [1]     chr9       1-5      + |         1         1         1  -0.223640
+#>    [2]     chr9     11-15      + |         1         1         2  -0.223640
+#>    [3]     chr9     21-25      + |         1         1         3  -0.223640
+#>    [4]     chr9     31-35      + |         1         1         4  -0.223640
+#>    [5]     chr9       1-5      + |         1         2         1   0.252039
 #>    ...      ...       ...    ... .       ...       ...       ...        ...
-#>   [28]    chr16   121-125      + |         2         7         4   0.316644
-#>   [29]    chr16     91-95      + |         2         8         1  -0.481595
-#>   [30]    chr16   101-105      + |         2         8         2  -0.481595
-#>   [31]    chr16   111-115      + |         2         8         3  -0.481595
-#>   [32]    chr16   121-125      + |         2         8         4  -0.481595
+#>   [28]     chr9   121-125      + |         2         7         4 -0.0948951
+#>   [29]     chr9     91-95      + |         2         8         1  0.7760304
+#>   [30]     chr9   101-105      + |         2         8         2  0.7760304
+#>   [31]     chr9   111-115      + |         2         8         3  0.7760304
+#>   [32]     chr9   121-125      + |         2         8         4  0.7760304
 #>                key    nexons  internal sim_event
 #>        <character> <integer> <logical> <logical>
 #>    [1]         1-1         4     FALSE     FALSE
@@ -500,17 +500,17 @@ generate_atss(gr, n_events = 1, mode = "drop")
 #> GRanges object with 31 ranges and 8 metadata columns:
 #>        seqnames    ranges strand |   gene_id     tx_id exon_rank   estimate
 #>           <Rle> <IRanges>  <Rle> | <integer> <numeric> <integer>  <numeric>
-#>    [1]    chr16       1-5      + |         1         1         1 -0.0908455
-#>    [2]    chr16     11-15      + |         1         1         2 -0.0908455
-#>    [3]    chr16     21-25      + |         1         1         3 -0.0908455
-#>    [4]    chr16     31-35      + |         1         1         4 -0.0908455
-#>    [5]    chr16       1-5      + |         1         2         1  0.7974239
+#>    [1]     chr9       1-5      + |         1         1         1  -0.223640
+#>    [2]     chr9     11-15      + |         1         1         2  -0.223640
+#>    [3]     chr9     21-25      + |         1         1         3  -0.223640
+#>    [4]     chr9     31-35      + |         1         1         4  -0.223640
+#>    [5]     chr9       1-5      + |         1         2         1   0.252039
 #>    ...      ...       ...    ... .       ...       ...       ...        ...
-#>   [27]    chr16   121-125      + |         2         7         4   0.316644
-#>   [28]    chr16     91-95      + |         2         8         1  -0.481595
-#>   [29]    chr16   101-105      + |         2         8         2  -0.481595
-#>   [30]    chr16   111-115      + |         2         8         3  -0.481595
-#>   [31]    chr16   121-125      + |         2         8         4  -0.481595
+#>   [27]     chr9   121-125      + |         2         7         4 -0.0948951
+#>   [28]     chr9     91-95      + |         2         8         1  0.7760304
+#>   [29]     chr9   101-105      + |         2         8         2  0.7760304
+#>   [30]     chr9   111-115      + |         2         8         3  0.7760304
+#>   [31]     chr9   121-125      + |         2         8         4  0.7760304
 #>                key    nexons  internal sim_event
 #>        <character> <integer> <logical> <logical>
 #>    [1]         1-1         4     FALSE     FALSE
@@ -535,17 +535,17 @@ generate_ates(gr, n_events = 1)
 #> GRanges object with 32 ranges and 8 metadata columns:
 #>        seqnames    ranges strand |   gene_id     tx_id exon_rank   estimate
 #>           <Rle> <IRanges>  <Rle> | <integer> <numeric> <integer>  <numeric>
-#>    [1]    chr22       1-5      + |         1         1         1  -0.782176
-#>    [2]    chr22     11-15      + |         1         1         2  -0.782176
-#>    [3]    chr22     21-25      + |         1         1         3  -0.782176
-#>    [4]    chr22     31-35      + |         1         1         4  -0.782176
-#>    [5]    chr22       1-5      + |         1         2         1   0.337644
+#>    [1]    chr17       1-5      + |         1         1         1  -0.481586
+#>    [2]    chr17     11-15      + |         1         1         2  -0.481586
+#>    [3]    chr17     21-25      + |         1         1         3  -0.481586
+#>    [4]    chr17     31-35      + |         1         1         4  -0.481586
+#>    [5]    chr17       1-5      + |         1         2         1   0.436693
 #>    ...      ...       ...    ... .       ...       ...       ...        ...
-#>   [28]    chr22   121-125      + |         2         7         4 -0.2916265
-#>   [29]    chr22     91-95      + |         2         8         1 -0.0883197
-#>   [30]    chr22   101-105      + |         2         8         2 -0.0883197
-#>   [31]    chr22   111-115      + |         2         8         3 -0.0883197
-#>   [32]    chr22   121-125      + |         2         8         4 -0.0883197
+#>   [28]    chr17   121-125      + |         2         7         4 -0.7626336
+#>   [29]    chr17     91-95      + |         2         8         1 -0.0836787
+#>   [30]    chr17   101-105      + |         2         8         2 -0.0836787
+#>   [31]    chr17   111-115      + |         2         8         3 -0.0836787
+#>   [32]    chr17   121-125      + |         2         8         4 -0.0836787
 #>                key    nexons  internal sim_event
 #>        <character> <integer> <logical> <logical>
 #>    [1]         1-1         4     FALSE     FALSE

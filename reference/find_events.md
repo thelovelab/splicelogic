@@ -226,13 +226,15 @@ gr <- create_mock_data(n_genes = 2, n_tx_per_gene = 4, n_exons_per_tx = 4) |>
 
 # this should find the skipped exon events we generated
 find_se(gr, type = "boundary")
-#> GRanges object with 1 range and 8 metadata columns:
-#>       seqnames    ranges strand |   gene_id     tx_id exon_rank  estimate
-#>          <Rle> <IRanges>  <Rle> | <integer> <numeric> <integer> <numeric>
-#>   [1]    chr11   101-105      + |         2         5         2 -0.687911
+#> GRanges object with 2 ranges and 8 metadata columns:
+#>       seqnames    ranges strand |   gene_id     tx_id exon_rank   estimate
+#>          <Rle> <IRanges>  <Rle> | <integer> <numeric> <integer>  <numeric>
+#>   [1]    chr16   101-105      + |         2         5         2 -0.0891945
+#>   [2]    chr16   101-105      + |         2         7         2 -0.2303806
 #>       sim_event  event_type event_tx_id event_estimate
 #>       <logical> <character>   <numeric>      <numeric>
-#>   [1]      TRUE          se           8        0.53935
+#>   [1]      TRUE          se           6       0.721087
+#>   [2]      TRUE          se           6       0.721087
 #>   -------
 #>   seqinfo: 1 sequence from an unspecified genome; no seqlengths
 
@@ -247,10 +249,10 @@ find_ie(gr_ie, type = "boundary")
 #> GRanges object with 1 range and 8 metadata columns:
 #>       seqnames    ranges strand |   gene_id     tx_id exon_rank  estimate
 #>          <Rle> <IRanges>  <Rle> | <integer> <numeric> <integer> <numeric>
-#>   [1]     chr1     11-15      + |         1         2         2  0.485274
+#>   [1]     chr2     11-15      + |         1         2         2   0.58863
 #>       sim_event  event_type event_tx_id event_estimate
 #>       <logical> <character>   <numeric>      <numeric>
-#>   [1]      TRUE          ie           1      -0.980135
+#>   [1]      TRUE          ie           1      -0.172803
 #>   -------
 #>   seqinfo: 1 sequence from an unspecified genome; no seqlengths
 
@@ -263,23 +265,15 @@ gr_cse <- create_mock_data(
   generate_cse(n_events = 1, n_skip = 2)
 
 find_cse(gr_cse)
-#> GRanges object with 6 ranges and 8 metadata columns:
-#>       seqnames    ranges strand |   gene_id     tx_id exon_rank   estimate
-#>          <Rle> <IRanges>  <Rle> | <integer> <numeric> <integer>  <numeric>
-#>   [1]     chr7     21-25      + |         1         1         3 -0.5858222
-#>   [2]     chr7     31-35      + |         1         1         4 -0.5858222
-#>   [3]     chr7     21-25      + |         1         3         3 -0.9440879
-#>   [4]     chr7     31-35      + |         1         3         4 -0.9440879
-#>   [5]     chr7     21-25      + |         1         4         3 -0.0612314
-#>   [6]     chr7     31-35      + |         1         4         4 -0.0612314
+#> GRanges object with 2 ranges and 8 metadata columns:
+#>       seqnames    ranges strand |   gene_id     tx_id exon_rank  estimate
+#>          <Rle> <IRanges>  <Rle> | <integer> <numeric> <integer> <numeric>
+#>   [1]     chr2     11-15      + |         1         1         2 -0.099244
+#>   [2]     chr2     21-25      + |         1         1         3 -0.099244
 #>       sim_event  event_type event_tx_id event_estimate
 #>       <logical> <character>   <numeric>      <numeric>
-#>   [1]      TRUE         cse           2       0.889367
-#>   [2]      TRUE         cse           2       0.889367
-#>   [3]      TRUE         cse           2       0.889367
-#>   [4]      TRUE         cse           2       0.889367
-#>   [5]      TRUE         cse           2       0.889367
-#>   [6]      TRUE         cse           2       0.889367
+#>   [1]      TRUE         cse           3       0.853093
+#>   [2]      TRUE         cse           3       0.853093
 #>   -------
 #>   seqinfo: 1 sequence from an unspecified genome; no seqlengths
 
@@ -303,20 +297,20 @@ find_cie(gr_cie)
 #> GRanges object with 6 ranges and 8 metadata columns:
 #>       seqnames    ranges strand |   gene_id     tx_id exon_rank  estimate
 #>          <Rle> <IRanges>  <Rle> | <integer> <numeric> <integer> <numeric>
-#>   [1]    chr11   111-115      + |         2         6         2  0.597618
-#>   [2]    chr11   121-125      + |         2         6         3  0.597618
-#>   [3]    chr11   111-115      + |         2         7         2  0.326413
-#>   [4]    chr11   121-125      + |         2         7         3  0.326413
-#>   [5]    chr11   111-115      + |         2         8         2  0.713150
-#>   [6]    chr11   121-125      + |         2         8         3  0.713150
+#>   [1]    chr10   111-115      + |         2         6         2  0.667643
+#>   [2]    chr10   121-125      + |         2         6         3  0.667643
+#>   [3]    chr10   111-115      + |         2         7         2  0.990246
+#>   [4]    chr10   121-125      + |         2         7         3  0.990246
+#>   [5]    chr10   111-115      + |         2         8         2  0.421942
+#>   [6]    chr10   121-125      + |         2         8         3  0.421942
 #>       sim_event  event_type event_tx_id event_estimate
 #>       <logical> <character>   <numeric>      <numeric>
-#>   [1]      TRUE         cie           5      -0.757729
-#>   [2]      TRUE         cie           5      -0.757729
-#>   [3]      TRUE         cie           5      -0.757729
-#>   [4]      TRUE         cie           5      -0.757729
-#>   [5]      TRUE         cie           5      -0.757729
-#>   [6]      TRUE         cie           5      -0.757729
+#>   [1]      TRUE         cie           5      -0.763931
+#>   [2]      TRUE         cie           5      -0.763931
+#>   [3]      TRUE         cie           5      -0.763931
+#>   [4]      TRUE         cie           5      -0.763931
+#>   [5]      TRUE         cie           5      -0.763931
+#>   [6]      TRUE         cie           5      -0.763931
 #>   -------
 #>   seqinfo: 1 sequence from an unspecified genome; no seqlengths
 
@@ -332,12 +326,12 @@ find_mxe(gr_mx, type = "boundary")
 #> GRanges object with 2 ranges and 8 metadata columns:
 #>       seqnames    ranges strand |   gene_id     tx_id exon_rank  estimate
 #>          <Rle> <IRanges>  <Rle> | <integer> <numeric> <integer> <numeric>
-#>   [1]    chr19     11-15      + |         1         4         2 -0.495589
-#>   [2]    chr19     21-25      + |         1         3         2  0.136705
+#>   [1]    chr10     11-15      + |         1         4         2 -0.356291
+#>   [2]    chr10     21-25      + |         1         2         2  0.855840
 #>       sim_event  event_type event_tx_id event_estimate
 #>       <logical> <character>   <numeric>      <numeric>
-#>   [1]      TRUE         mxe           3       0.136705
-#>   [2]      TRUE         mxe           4      -0.495589
+#>   [1]      TRUE         mxe           2       0.855840
+#>   [2]      TRUE         mxe           4      -0.356291
 #>   -------
 #>   seqinfo: 1 sequence from an unspecified genome; no seqlengths
 
@@ -350,17 +344,15 @@ gr_ri <- create_mock_data(
   generate_ri(n_events = 1)
 
 find_ri(gr_ri)
-#> GRanges object with 3 ranges and 8 metadata columns:
+#> GRanges object with 2 ranges and 8 metadata columns:
 #>       seqnames    ranges strand |   gene_id     tx_id exon_rank  estimate
 #>          <Rle> <IRanges>  <Rle> | <integer> <numeric> <integer> <numeric>
-#>   [1]    chr12     11-25      + |         1         2         2  0.355806
-#>   [2]    chr12     11-25      + |         1         2         2  0.355806
-#>   [3]    chr12     11-25      + |         1         2         2  0.355806
+#>   [1]    chr10   101-115      + |         2         6         2    0.9795
+#>   [2]    chr10   101-115      + |         2         6         2    0.9795
 #>       sim_event  event_type event_tx_id event_estimate
 #>       <logical> <character>   <numeric>      <numeric>
-#>   [1]      TRUE          ri           1     -0.6813640
-#>   [2]      TRUE          ri           3     -0.7873061
-#>   [3]      TRUE          ri           4     -0.0303944
+#>   [1]      TRUE          ri           5      -0.783623
+#>   [2]      TRUE          ri           8      -0.341366
 #>   -------
 #>   seqinfo: 1 sequence from an unspecified genome; no seqlengths
 
@@ -373,17 +365,15 @@ gr_si <- create_mock_data(
   generate_si(n_events = 1)
 
 find_si(gr_si)
-#> GRanges object with 3 ranges and 8 metadata columns:
-#>       seqnames    ranges strand |   gene_id     tx_id exon_rank  estimate
-#>          <Rle> <IRanges>  <Rle> | <integer> <numeric> <integer> <numeric>
-#>   [1]    chr20   101-115      + |         2         5         2 -0.350577
-#>   [2]    chr20   101-115      + |         2         5         2 -0.350577
-#>   [3]    chr20   101-115      + |         2         5         2 -0.350577
+#> GRanges object with 2 ranges and 8 metadata columns:
+#>       seqnames    ranges strand |   gene_id     tx_id exon_rank   estimate
+#>          <Rle> <IRanges>  <Rle> | <integer> <numeric> <integer>  <numeric>
+#>   [1]     chr8     11-25      + |         1         1         2 -0.0501122
+#>   [2]     chr8     11-25      + |         1         1         2 -0.0501122
 #>       sim_event  event_type event_tx_id event_estimate
 #>       <logical> <character>   <numeric>      <numeric>
-#>   [1]      TRUE          si           6       0.667885
-#>   [2]      TRUE          si           7       0.518317
-#>   [3]      TRUE          si           8       0.672151
+#>   [1]      TRUE          si           2      0.5372395
+#>   [2]      TRUE          si           4      0.0177871
 #>   -------
 #>   seqinfo: 1 sequence from an unspecified genome; no seqlengths
 
@@ -399,12 +389,12 @@ find_a5ss(gr_a5)
 #> GRanges object with 2 ranges and 8 metadata columns:
 #>       seqnames    ranges strand |   gene_id     tx_id exon_rank  estimate
 #>          <Rle> <IRanges>  <Rle> | <integer> <numeric> <integer> <numeric>
-#>   [1]     chr7     11-13      + |         1         3         2  0.346896
-#>   [2]     chr7     11-13      + |         1         3         2  0.346896
+#>   [1]    chr10   101-107      + |         2         6         2  0.937957
+#>   [2]    chr10   101-107      + |         2         6         2  0.937957
 #>       sim_event  event_type event_tx_id event_estimate
 #>       <logical> <character>   <numeric>      <numeric>
-#>   [1]      TRUE        a5ss           1      -0.462591
-#>   [2]      TRUE        a5ss           4      -0.257460
+#>   [1]      TRUE        a5ss           5      -0.400685
+#>   [2]      TRUE        a5ss           7      -0.937948
 #>   -------
 #>   seqinfo: 1 sequence from an unspecified genome; no seqlengths
 
@@ -419,12 +409,12 @@ find_a3ss(gr_a3)
 #> GRanges object with 2 ranges and 8 metadata columns:
 #>       seqnames    ranges strand |   gene_id     tx_id exon_rank  estimate
 #>          <Rle> <IRanges>  <Rle> | <integer> <numeric> <integer> <numeric>
-#>   [1]    chr20   113-115      + |         2         6         3 0.0455507
-#>   [2]    chr20   113-115      + |         2         6         3 0.0455507
+#>   [1]    chr22    99-105      + |         2         6         2 0.0463126
+#>   [2]    chr22    99-105      + |         2         6         2 0.0463126
 #>       sim_event  event_type event_tx_id event_estimate
 #>       <logical> <character>   <numeric>      <numeric>
-#>   [1]      TRUE        a3ss           5       -0.79801
-#>   [2]      TRUE        a3ss           8       -0.85807
+#>   [1]      TRUE        a3ss           5      -0.835062
+#>   [2]      TRUE        a3ss           8      -0.278445
 #>   -------
 #>   seqinfo: 1 sequence from an unspecified genome; no seqlengths
 
@@ -440,12 +430,12 @@ find_atss(gr_atss)
 #> GRanges object with 2 ranges and 8 metadata columns:
 #>       seqnames    ranges strand |   gene_id     tx_id exon_rank  estimate
 #>          <Rle> <IRanges>  <Rle> | <integer> <numeric> <integer> <numeric>
-#>   [1]    chr21       3-5      + |         1         4         1 0.0971829
-#>   [2]    chr21       3-5      + |         1         4         1 0.0971829
+#>   [1]    chr13     93-95      + |         2         6         1  0.062174
+#>   [2]    chr13     93-95      + |         2         6         1  0.062174
 #>       sim_event  event_type event_tx_id event_estimate
 #>       <logical> <character>   <numeric>      <numeric>
-#>   [1]      TRUE        atss           1      -0.985379
-#>   [2]      TRUE        atss           3      -0.592199
+#>   [1]      TRUE        atss           5      -0.228819
+#>   [2]      TRUE        atss           7      -0.669978
 #>   -------
 #>   seqinfo: 1 sequence from an unspecified genome; no seqlengths
 
@@ -458,13 +448,15 @@ gr_ates <- create_mock_data(
   generate_ates(n_events = 1)
 
 find_ates(gr_ates)
-#> GRanges object with 1 range and 8 metadata columns:
+#> GRanges object with 2 ranges and 8 metadata columns:
 #>       seqnames    ranges strand |   gene_id     tx_id exon_rank  estimate
 #>          <Rle> <IRanges>  <Rle> | <integer> <numeric> <integer> <numeric>
-#>   [1]    chr16   121-123      + |         2         8         4  0.283883
+#>   [1]    chr20   121-123      + |         2         7         4  0.953751
+#>   [2]    chr20   121-123      + |         2         7         4  0.953751
 #>       sim_event  event_type event_tx_id event_estimate
 #>       <logical> <character>   <numeric>      <numeric>
-#>   [1]      TRUE        ates           5     -0.0835998
+#>   [1]      TRUE        ates           5      -0.152677
+#>   [2]      TRUE        ates           8      -0.930201
 #>   -------
 #>   seqinfo: 1 sequence from an unspecified genome; no seqlengths
 
@@ -477,15 +469,13 @@ gr_all <- create_mock_data(
   generate_se(n_events = 1)
 
 find_all_events(gr_all, type = "boundary", verbose = FALSE)
-#> GRanges object with 2 ranges and 8 metadata columns:
+#> GRanges object with 1 range and 8 metadata columns:
 #>       seqnames    ranges strand |   gene_id     tx_id exon_rank   estimate
 #>          <Rle> <IRanges>  <Rle> | <integer> <numeric> <integer>  <numeric>
-#>   [1]     chr2   101-105      + |         2         5         2 -0.0390255
-#>   [2]     chr2   101-105      + |         2         8         2 -0.7484215
+#>   [1]    chr11     21-25      + |         1         1         3 -0.0959736
 #>       sim_event  event_type event_tx_id event_estimate
 #>       <logical> <character>   <numeric>      <numeric>
-#>   [1]      TRUE          se           6       0.857323
-#>   [2]      TRUE          se           6       0.857323
+#>   [1]      TRUE          se           4       0.687741
 #>   -------
 #>   seqinfo: 1 sequence from an unspecified genome; no seqlengths
 ```

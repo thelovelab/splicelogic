@@ -1,5 +1,22 @@
 # Changelog
 
+## splicelogic 1.3.0
+
+- [`preprocess()`](https://thelovelab.github.io/splicelogic/reference/preprocess.md)
+  records `coef_col` in
+  [`metadata()`](https://rdrr.io/pkg/S4Vectors/man/Annotated-class.html),
+  and the `find_*()` results carry it.
+  [`plot_transcripts()`](https://thelovelab.github.io/splicelogic/reference/plot_transcripts.md)
+  uses it to name the coefficient in its legend, e.g. “up (logFC \> 0)”;
+  set the new `coef_label` argument to override it.
+- New
+  [`add_tx_pair()`](https://thelovelab.github.io/splicelogic/reference/add_tx_pair.md)
+  labels each event with its unordered transcript pair
+  (e.g. “tx_0-tx_5”), for `group_by(tx_pair)` to find complex events
+  where one isoform switch combines several differences.
+  [`plot_transcripts_by_pair()`](https://thelovelab.github.io/splicelogic/reference/plot_transcripts_by_pair.md)
+  now uses it.
+
 ## splicelogic 1.2.0
 
 - New event types: alternative transcription start and end sites

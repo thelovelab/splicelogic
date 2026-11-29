@@ -34,7 +34,12 @@ preprocess(gr, coef_col, method_string = NULL, additional_columns = NULL)
 
 ## Value
 
-A GRanges object with added 'key', 'nexons', and 'internal' columns.
+A GRanges object with added 'key', 'nexons', and 'internal' columns. The
+name passed as `coef_col` is stored in `metadata(result)$coef_col`,
+carried onto the events returned by the `find_*()` functions, and used
+by
+[`plot_transcripts`](https://thelovelab.github.io/splicelogic/reference/plot_transcripts.md)
+to label its legend.
 
 ## Examples
 

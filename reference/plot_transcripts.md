@@ -18,6 +18,7 @@ plot_transcripts(
   title = NULL,
   up_color = "#1f77b4",
   down_color = "#d62728",
+  coef_label = NULL,
   event_colors = event_palette(),
   unknown_color = "#999999",
   rescale_introns = TRUE,
@@ -52,6 +53,18 @@ plot_transcripts(
 - up_color, down_color:
 
   Colours for transcripts with a positive and a negative estimate.
+
+- coef_label:
+
+  Name of the coefficient shown in the legend, as in "up (logFC \> 0)".
+  Default `NULL` uses the `coef_col` given to
+  [`preprocess()`](https://thelovelab.github.io/splicelogic/reference/preprocess.md),
+  which is recorded in `metadata(events)$coef_col` (or
+  `metadata(exons)$coef_col`), and falls back to `"estimate"`.
+  [`plot_transcripts_by_gene()`](https://thelovelab.github.io/splicelogic/reference/plot_transcripts_by_gene.md)
+  and
+  [`plot_transcripts_by_pair()`](https://thelovelab.github.io/splicelogic/reference/plot_transcripts_by_pair.md)
+  take it through `...`.
 
 - event_colors:
 

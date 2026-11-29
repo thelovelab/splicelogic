@@ -1092,62 +1092,27 @@ We want to identify events that happen in the same transcript pair that
 lead into complex splicicing events. To do this, we can group the events
 by transcript pairs, since each event is defined by a pair of
 transcripts.
+[`add_tx_pair()`](https://thelovelab.github.io/splicelogic/reference/add_tx_pair.md)
+adds a `tx_pair` column holding the two transcript ids in sorted order,
+so an event reported from either transcript lands in the same group.
 
 \
 `events_by_pair`` ``<-`` ``mock_events`` ``|>`\
-`  ``dplyr``::`[`mutate`](https://dplyr.tidyverse.org/reference/mutate.html)`(`\
-`    tx_pair ``=`` `[`paste0`](https://rdrr.io/r/base/paste.html)`(`\
-`      `[`pmin`](https://rdrr.io/pkg/BiocGenerics/man/Extremes.html)`(``tx_id``, ``event_tx_id``)``, ``"-"``, `[`pmax`](https://rdrr.io/pkg/BiocGenerics/man/Extremes.html)`(``tx_id``, ``event_tx_id``)`\
-`    ``)`\
-`  ``)`\
-`S4Vectors``::`[`split`](https://rdrr.io/pkg/S4Vectors/man/splitAsList.html)`(``events_by_pair``, ``events_by_pair``$``tx_pair``)`
+`  `[`add_tx_pair`](https://thelovelab.github.io/splicelogic/reference/add_tx_pair.md)`(``)`\
+`events_by_pair`` ``|>`\
+`  ``dplyr``::`[`group_by`](https://dplyr.tidyverse.org/reference/group_by.html)`(``tx_pair``)`` ``|>`\
+`  ``dplyr``::`[`summarise`](https://dplyr.tidyverse.org/reference/summarise.html)`(`\
+`    n ``=`` ``plyranges``::`[`n`](https://tidyomics.github.io/plyranges/reference/n.html)`(``)``,`\
+`    types ``=`` `[`paste`](https://rdrr.io/pkg/BiocGenerics/man/paste.html)`(`[`sort`](https://rdrr.io/pkg/BiocGenerics/man/sort.html)`(`[`unique`](https://rdrr.io/pkg/BiocGenerics/man/unique.html)`(``event_type``)``)``, collapse ``=`` ``"+"``)`\
+`  ``)`
 
-    ## GRangesList object of length 4:
-    ## $`tx_0-tx_1`
-    ## GRanges object with 1 range and 9 metadata columns:
-    ##       seqnames    ranges strand |     gene_id       tx_id          exon_id
-    ##          <Rle> <IRanges>  <Rle> | <character> <character>      <character>
-    ##   [1]     chr1 1401-1500      + |      gene_1        tx_0 gene_1:1401-1500
-    ##       exon_rank  estimate  event_type event_tx_id event_estimate     tx_pair
-    ##       <numeric> <integer> <character> <character>      <integer> <character>
-    ##   [1]         3        -1          se        tx_1              1   tx_0-tx_1
-    ##   -------
-    ##   seqinfo: 1 sequence from an unspecified genome; no seqlengths
-    ## 
-    ## $`tx_0-tx_2`
-    ## GRanges object with 1 range and 9 metadata columns:
-    ##       seqnames    ranges strand |     gene_id       tx_id          exon_id
-    ##          <Rle> <IRanges>  <Rle> | <character> <character>      <character>
-    ##   [1]     chr1 1401-1450      + |      gene_1        tx_2 gene_1:1401-1450
-    ##       exon_rank  estimate  event_type event_tx_id event_estimate     tx_pair
-    ##       <numeric> <integer> <character> <character>      <integer> <character>
-    ##   [1]         3         1        a5ss        tx_0             -1   tx_0-tx_2
-    ##   -------
-    ##   seqinfo: 1 sequence from an unspecified genome; no seqlengths
-    ## 
-    ## $`tx_0-tx_4`
-    ## GRanges object with 1 range and 9 metadata columns:
-    ##       seqnames    ranges strand |     gene_id       tx_id          exon_id
-    ##          <Rle> <IRanges>  <Rle> | <character> <character>      <character>
-    ##   [1]     chr1 1651-1700      + |      gene_1        tx_4 gene_1:1651-1700
-    ##       exon_rank  estimate  event_type event_tx_id event_estimate     tx_pair
-    ##       <numeric> <integer> <character> <character>      <integer> <character>
-    ##   [1]         4         1        a3ss        tx_0             -1   tx_0-tx_4
-    ##   -------
-    ##   seqinfo: 1 sequence from an unspecified genome; no seqlengths
-    ## 
-    ## $`tx_0-tx_5`
-    ## GRanges object with 2 ranges and 9 metadata columns:
-    ##       seqnames    ranges strand |     gene_id       tx_id          exon_id
-    ##          <Rle> <IRanges>  <Rle> | <character> <character>      <character>
-    ##   [1]     chr1 1401-1500      + |      gene_1        tx_0 gene_1:1401-1500
-    ##   [2]     chr1 1651-1700      + |      gene_1        tx_5 gene_1:1651-1700
-    ##       exon_rank  estimate  event_type event_tx_id event_estimate     tx_pair
-    ##       <numeric> <integer> <character> <character>      <integer> <character>
-    ##   [1]         3        -1          se        tx_5              1   tx_0-tx_5
-    ##   [2]         3         1        a3ss        tx_0             -1   tx_0-tx_5
-    ##   -------
-    ##   seqinfo: 1 sequence from an unspecified genome; no seqlengths
+    ## DataFrame with 4 rows and 3 columns
+    ##       tx_pair         n       types
+    ##   <character> <integer> <character>
+    ## 1   tx_0-tx_1         1          se
+    ## 2   tx_0-tx_2         1        a5ss
+    ## 3   tx_0-tx_4         1        a3ss
+    ## 4   tx_0-tx_5         2     a3ss+se
 
 `tx_0-tx_5` carries two events, the skipped exon and the alternative 3’
 splice site. Pulling the two transcripts of a pair back out of the
@@ -1361,13 +1326,13 @@ from Transcript Sets with splicelogic.” *bioRxiv*, ahead of print.
 \
 [`sessionInfo`](https://rdrr.io/r/utils/sessionInfo.html)`(``)`
 
-    ## R version 4.6.1 (2026-06-24)
+    ## R version 4.6.2 (2026-10-29)
     ## Platform: x86_64-pc-linux-gnu
-    ## Running under: Ubuntu 24.04.5 LTS
+    ## Running under: Ubuntu 26.04.1 LTS
     ## 
     ## Matrix products: default
     ## BLAS:   /usr/lib/x86_64-linux-gnu/openblas-pthread/libblas.so.3 
-    ## LAPACK: /usr/lib/x86_64-linux-gnu/openblas-pthread/libopenblasp-r0.3.26.so;  LAPACK version 3.12.0
+    ## LAPACK: /usr/lib/x86_64-linux-gnu/openblas-pthread/libopenblasp-r0.3.32.so;  LAPACK version 3.12.0
     ## 
     ## locale:
     ##  [1] LC_CTYPE=en_US.UTF-8       LC_NUMERIC=C              
@@ -1385,40 +1350,39 @@ from Transcript Sets with splicelogic.” *bioRxiv*, ahead of print.
     ## [8] base     
     ## 
     ## other attached packages:
-    ##  [1] tibble_3.3.1           GenomicFeatures_1.65.2 AnnotationDbi_1.75.2  
-    ##  [4] Biobase_2.73.2         AnnotationHub_4.3.3    BiocFileCache_3.3.3   
+    ##  [1] tibble_3.3.1           GenomicFeatures_1.66.0 AnnotationDbi_1.76.1  
+    ##  [4] Biobase_2.74.0         AnnotationHub_4.4.0    BiocFileCache_3.4.0   
     ##  [7] dbplyr_2.6.0           readr_2.2.0            splicelogic_1.1.7     
-    ## [10] plyranges_1.33.2       dplyr_1.2.1            GenomicRanges_1.65.4  
-    ## [13] Seqinfo_1.3.2          IRanges_2.47.5         S4Vectors_0.51.10     
-    ## [16] BiocGenerics_0.59.13   generics_0.1.4        
+    ## [10] plyranges_1.34.0       dplyr_1.2.1            GenomicRanges_1.66.0  
+    ## [13] Seqinfo_1.4.0          IRanges_2.48.0         S4Vectors_0.52.0      
+    ## [16] BiocGenerics_0.60.0    generics_0.1.4        
     ## 
     ## loaded via a namespace (and not attached):
     ##  [1] tidyselect_1.2.1         farver_2.1.2             blob_1.3.0              
-    ##  [4] filelock_1.0.3           Biostrings_2.81.9        S7_0.2.2                
+    ##  [4] filelock_1.0.3           Biostrings_2.82.0        S7_1.0.0                
     ##  [7] bitops_1.1-0             fastmap_1.2.0            RCurl_1.98-1.20         
-    ## [10] GenomicAlignments_1.49.2 XML_3.99-0.25            digest_0.6.39           
-    ## [13] lifecycle_1.0.5          KEGGREST_1.53.6          RSQLite_3.53.3          
-    ## [16] magrittr_2.0.5           compiler_4.6.1           rlang_1.3.0             
-    ## [19] sass_0.4.10              tools_4.6.1              utf8_1.2.6              
+    ## [10] GenomicAlignments_1.50.0 XML_3.99-0.25            digest_0.6.39           
+    ## [13] lifecycle_1.0.5          KEGGREST_1.54.0          RSQLite_3.54.1          
+    ## [16] magrittr_2.0.5           compiler_4.6.2           rlang_1.3.0             
+    ## [19] sass_0.5.0               tools_4.6.2              utf8_1.2.6              
     ## [22] yaml_2.3.12              rtracklayer_1.73.0       knitr_1.52              
     ## [25] labeling_0.4.3           htmlwidgets_1.6.4        bit_4.6.0               
-    ## [28] curl_8.1.0               RColorBrewer_1.1-3       BiocParallel_1.47.0     
+    ## [28] curl_8.2.0               RColorBrewer_1.1-3       BiocParallel_1.48.0     
     ## [31] wiggleplotr_1.37.0       withr_3.0.3              purrr_1.2.2             
-    ## [34] desc_1.4.3               grid_4.6.1               ggplot2_4.0.3           
+    ## [34] desc_1.4.3               grid_4.6.2               ggplot2_4.0.4           
     ## [37] scales_1.4.0             cli_3.6.6                rmarkdown_2.32          
-    ## [40] crayon_1.5.3             ragg_1.5.2               otel_0.2.0              
+    ## [40] crayon_1.5.3             ragg_1.5.2               otel_0.3.0              
     ## [43] httr_1.4.9               tzdb_0.5.0               rjson_0.2.23            
-    ## [46] BiocBaseUtils_1.15.1     DBI_1.3.0                cachem_1.1.0            
-    ## [49] assertthat_0.2.1         parallel_4.6.1           BiocManager_1.30.27     
-    ## [52] XVector_0.53.0           restfulr_0.0.17          vctrs_0.7.3             
-    ## [55] Matrix_1.7-6             jsonlite_2.0.0           hms_1.1.4               
-    ## [58] bit64_4.8.6              systemfonts_1.3.2        jquerylib_0.1.4         
-    ## [61] glue_1.8.1               pkgdown_2.2.1            codetools_0.2-20        
-    ## [64] gtable_0.3.6             BiocVersion_3.24.0       GenomeInfoDb_1.49.3     
-    ## [67] BiocIO_1.23.3            UCSC.utils_1.9.1         pillar_1.11.1           
-    ## [70] rappdirs_0.3.4           htmltools_0.5.9          R6_2.6.1                
-    ## [73] httr2_1.3.0              textshaping_1.0.5        vroom_1.7.1             
-    ## [76] evaluate_1.0.5           lattice_0.23-1           png_0.1-9               
-    ## [79] Rsamtools_2.29.0         cigarillo_1.3.1          memoise_2.0.1           
-    ## [82] bslib_0.12.0             xfun_0.62                fs_2.1.0                
-    ## [85] pkgconfig_2.0.3
+    ## [46] BiocBaseUtils_1.16.0     DBI_1.3.0                cachem_1.1.0            
+    ## [49] assertthat_0.2.1         parallel_4.6.2           BiocManager_1.30.27     
+    ## [52] XVector_0.54.0           restfulr_0.0.17          vctrs_0.7.3             
+    ## [55] jsonlite_2.0.0           hms_1.1.4                bit64_4.8.6             
+    ## [58] systemfonts_1.3.4        jquerylib_0.1.4          glue_1.8.1              
+    ## [61] pkgdown_2.2.1            codetools_0.2-20         gtable_0.3.6            
+    ## [64] BiocVersion_3.24.0       GenomeInfoDb_1.50.0      BiocIO_1.24.0           
+    ## [67] UCSC.utils_1.10.0        pillar_1.11.1            rappdirs_0.3.4          
+    ## [70] htmltools_0.5.9          R6_2.6.1                 httr2_1.3.0             
+    ## [73] textshaping_1.1.0        vroom_1.7.1              evaluate_1.0.5          
+    ## [76] png_0.1-9                Rsamtools_2.30.0         cigarillo_1.4.0         
+    ## [79] memoise_2.0.1            bslib_0.12.0             xfun_0.62               
+    ## [82] fs_2.1.0                 pkgconfig_2.0.3

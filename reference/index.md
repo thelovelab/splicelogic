@@ -41,6 +41,8 @@
   [`find_alternative_transcription_end_sites()`](https://thelovelab.github.io/splicelogic/reference/find_events.md)
   [`find_all_events()`](https://thelovelab.github.io/splicelogic/reference/find_events.md)
   : Find splice events from annotated exons
+- [`add_tx_pair()`](https://thelovelab.github.io/splicelogic/reference/add_tx_pair.md)
+  : Add a transcript-pair column to splicelogic events
 
 ## Plotting
 
