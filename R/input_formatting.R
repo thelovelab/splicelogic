@@ -119,7 +119,10 @@ utils::globalVariables(c("nexons"))
 #' \code{metadata(result)$additional_columns} (optional).
 #'
 #' @return A GRanges object with added 'key', 'nexons',
-#' and 'internal' columns.
+#' and 'internal' columns. The name passed as \code{coef_col} is
+#' stored in \code{metadata(result)$coef_col}, carried onto the
+#' events returned by the \code{find_*()} functions, and used by
+#' \code{\link{plot_transcripts}} to label its legend.
 #' @export
 #' @examples
 #'
@@ -161,6 +164,8 @@ preprocess <- function(gr, coef_col, method_string = NULL,
   S4Vectors::metadata(gr) <- gr_metadata
 
   S4Vectors::metadata(gr)$splicelogic_preprocessed <- TRUE
+  # record the user's coefficient name, e.g. for plot legends
+  S4Vectors::metadata(gr)$coef_col <- coef_col
   if (!is.null(method_string)) {
     S4Vectors::metadata(gr)$method_string <- method_string
   }

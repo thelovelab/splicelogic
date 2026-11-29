@@ -420,6 +420,26 @@ tss_arrows <- function(layout_exons, tx_rows, limits, base, rise,
     dplyr::select(tx_id, point, x, y)
 }
 
+#' coefficient name for the plot_transcripts() legend: the explicit value,
+#' else the coef_col preprocess() recorded on events or exons, else "estimate"
+#' @noRd
+resolve_coef_label <- function(coef_label, events, exons) {
+  if (is.null(coef_label)) {
+    coef_label <- S4Vectors::metadata(events)$coef_col
+  }
+  if (is.null(coef_label)) {
+    coef_label <- S4Vectors::metadata(exons)$coef_col
+  }
+  if (is.null(coef_label)) {
+    coef_label <- "estimate"
+  }
+  if (!is.character(coef_label) || length(coef_label) != 1L ||
+        is.na(coef_label)) {
+    stop("'coef_label' must be a single string.")
+  }
+  coef_label
+}
+
 #' Plot the transcripts involved in splicelogic events
 #'
 #' Draws one row per transcript appearing in `tx_id` or `event_tx_id` of
@@ -449,6 +469,12 @@ tss_arrows <- function(layout_exons, tx_rows, limits, base, rise,
 #' @param title Plot title. Default `NULL`.
 #' @param up_color,down_color Colours for transcripts with a positive and a
 #'   negative estimate.
+#' @param coef_label Name of the coefficient shown in the legend, as in
+#'   "up (logFC > 0)". Default `NULL` uses the `coef_col` given to
+#'   [preprocess()], which is recorded in `metadata(events)$coef_col` (or
+#'   `metadata(exons)$coef_col`), and falls back to `"estimate"`.
+#'   [plot_transcripts_by_gene()] and [plot_transcripts_by_pair()] take it
+#'   through `...`.
 #' @param event_colors Named vector mapping event type to fill colour.
 #'   Default [event_palette()].
 #' @param unknown_color Fill for event types absent from `event_colors`.
@@ -501,6 +527,7 @@ plot_transcripts <- function(
   title = NULL,
   up_color = "#1f77b4",
   down_color = "#d62728",
+  coef_label = NULL,
   event_colors = event_palette(),
   unknown_color = "#999999",
   rescale_introns = TRUE,
@@ -516,6 +543,7 @@ plot_transcripts <- function(
   check_ggplot2()
   check_plot_events(events)
   check_plot_exons(exons)
+  coef_label <- resolve_coef_label(coef_label, events, exons)
 
   tx_rows <- transcript_rows(events)
   # taken before any transcript is dropped, to stay aligned with
@@ -590,8 +618,8 @@ plot_transcripts <- function(
     setdiff(present, c("up", "down"))
   )
   legend_labels <- dplyr::case_when(
-    breaks == "up" ~ "up (estimate > 0)",
-    breaks == "down" ~ "down (estimate < 0)",
+    breaks == "up" ~ paste0("up (", coef_label, " > 0)"),
+    breaks == "down" ~ paste0("down (", coef_label, " < 0)"),
     .default = toupper(breaks)
   )
 

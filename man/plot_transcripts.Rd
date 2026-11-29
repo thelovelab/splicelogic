@@ -10,6 +10,7 @@ plot_transcripts(
   title = NULL,
   up_color = "#1f77b4",
   down_color = "#d62728",
+  coef_label = NULL,
   event_colors = event_palette(),
   unknown_color = "#999999",
   rescale_introns = TRUE,
@@ -35,6 +36,13 @@ found in.}
 
 \item{up_color, down_color}{Colours for transcripts with a positive and a
 negative estimate.}
+
+\item{coef_label}{Name of the coefficient shown in the legend, as in
+"up (logFC > 0)". Default \code{NULL} uses the \code{coef_col} given to
+\code{\link[=preprocess]{preprocess()}}, which is recorded in \code{metadata(events)$coef_col} (or
+\code{metadata(exons)$coef_col}), and falls back to \code{"estimate"}.
+\code{\link[=plot_transcripts_by_gene]{plot_transcripts_by_gene()}} and \code{\link[=plot_transcripts_by_pair]{plot_transcripts_by_pair()}} take it
+through \code{...}.}
 
 \item{event_colors}{Named vector mapping event type to fill colour.
 Default \code{\link[=event_palette]{event_palette()}}.}

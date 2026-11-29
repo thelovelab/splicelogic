@@ -32,6 +32,21 @@ test_that("preprocess renames coef_col to estimate", {
   expect_true("estimate" %in% names(GenomicRanges::mcols(result)))
 })
 
+test_that("preprocess records coef_col, and the events carry it", {
+  gr <- se_mock_data()
+  gr$my_coef <- gr$estimate
+  gr$estimate <- NULL
+  result <- preprocess(gr, coef_col = "my_coef")
+  expect_equal(S4Vectors::metadata(result)$coef_col, "my_coef")
+
+  events <- find_all_events(result, verbose = FALSE)
+  expect_gt(length(events), 0L)
+  expect_equal(S4Vectors::metadata(events)$coef_col, "my_coef")
+  events_se <- events |> dplyr::filter(event_type == "se")
+  expect_equal(S4Vectors::metadata(events_se)$coef_col, "my_coef")
+  expect_equal(S4Vectors::metadata(find_se(result))$coef_col, "my_coef")
+})
+
 test_that("preprocess stores method_string in metadata", {
   gr <- create_mock_data(n_genes = 1, n_tx_per_gene = 2, n_exons_per_tx = 3)
   result <- preprocess(gr, coef_col = "estimate", method_string = "satuRn")

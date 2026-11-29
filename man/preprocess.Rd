@@ -23,7 +23,10 @@ names to record for downstream use. Stored in
 }
 \value{
 A GRanges object with added 'key', 'nexons',
-and 'internal' columns.
+and 'internal' columns. The name passed as \code{coef_col} is
+stored in \code{metadata(result)$coef_col}, carried onto the
+events returned by the \code{find_*()} functions, and used by
+\code{\link{plot_transcripts}} to label its legend.
 }
 \description{
 This function checks that the input is a valid GRanges

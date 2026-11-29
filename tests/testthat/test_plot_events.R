@@ -152,6 +152,42 @@ test_that("plot_transcripts stripes an exon called as two event types", {
   expect_false("A5SS" %in% legend_labels(plain))
 })
 
+test_that("plot_transcripts names the user's coefficient in the legend", {
+  skip_if_not_installed("ggplot2")
+  legend_labels <- function(p) {
+    ggplot2::ggplot_build(p)$plot$scales$get_scales("fill")$get_labels()
+  }
+  gr <- plot_fixture()
+  gr$logFC <- gr$estimate
+  gr <- preprocess(gr, coef_col = "logFC")
+  events <- find_se(gr)
+
+  # taken from the coef_col given to preprocess()
+  p <- plot_transcripts(events, gr)
+  expect_setequal(
+    legend_labels(p), c("up (logFC > 0)", "down (logFC < 0)", "SE")
+  )
+
+  # an explicit coef_label wins, also through plot_transcripts_by_gene()
+  p <- plot_transcripts(events, gr, coef_label = "dPSI")
+  expect_true("up (dPSI > 0)" %in% legend_labels(p))
+  plots <- plot_transcripts_by_gene(events, gr, coef_label = "dPSI")
+  expect_true("down (dPSI < 0)" %in% legend_labels(plots[["g1"]]))
+
+  # events without the record fall back to the exons, then to "estimate"
+  S4Vectors::metadata(events) <- list()
+  p <- plot_transcripts(events, gr)
+  expect_true("up (logFC > 0)" %in% legend_labels(p))
+  S4Vectors::metadata(gr)$coef_col <- NULL
+  p <- plot_transcripts(events, gr)
+  expect_true("up (estimate > 0)" %in% legend_labels(p))
+
+  expect_error(
+    plot_transcripts(events, gr, coef_label = c("a", "b")),
+    "'coef_label' must be a single string"
+  )
+})
+
 test_that("plot_transcripts colours transcripts by the sign of estimate", {
   skip_if_not_installed("ggplot2")
   gr <- plot_fixture()

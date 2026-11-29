@@ -481,6 +481,8 @@ tbl_to_granges <- function(hits_tbl, keep_cols, gr) {
   )
   # preserve seqinfo from input
   GenomicRanges::seqinfo(res) <- GenomicRanges::seqinfo(gr)
+  # carry the user's coefficient name, used to label plot legends
+  S4Vectors::metadata(res)$coef_col <- S4Vectors::metadata(gr)$coef_col
   res
 }
 

@@ -1,3 +1,10 @@
+# splicelogic 1.3.0
+
+* `preprocess()` records `coef_col` in `metadata()`, and the `find_*()`
+  results carry it. `plot_transcripts()` uses it to name the coefficient
+  in its legend, e.g. "up (logFC > 0)"; set the new `coef_label` argument
+  to override it.
+
 
 # splicelogic 1.2.0
 
