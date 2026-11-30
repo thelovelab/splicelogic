@@ -1352,7 +1352,7 @@ from Transcript Sets with splicelogic.” *bioRxiv*, ahead of print.
     ## other attached packages:
     ##  [1] tibble_3.3.1           GenomicFeatures_1.66.0 AnnotationDbi_1.76.1  
     ##  [4] Biobase_2.74.0         AnnotationHub_4.4.0    BiocFileCache_3.4.0   
-    ##  [7] dbplyr_2.6.0           readr_2.2.0            splicelogic_1.1.7     
+    ##  [7] dbplyr_2.6.0           readr_2.2.0            splicelogic_1.3.0     
     ## [10] plyranges_1.34.0       dplyr_1.2.1            GenomicRanges_1.66.0  
     ## [13] Seqinfo_1.4.0          IRanges_2.48.0         S4Vectors_0.52.0      
     ## [16] BiocGenerics_0.60.0    generics_0.1.4        
